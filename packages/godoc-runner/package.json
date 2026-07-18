@@ -1,0 +1,41 @@
+{
+  "name": "@hia-doc/godoc-runner",
+  "version": "0.1.0",
+  "description": "Standalone GoDoc runner for generating HIA documentation artifacts.",
+  "type": "module",
+  "bin": {
+    "hia-godoc": "./src/cli.mjs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "hia",
+    "godoc",
+    "runner",
+    "documentation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mandolin/hia-godoc.git",
+    "directory": "packages/godoc-runner"
+  },
+  "bugs": {
+    "url": "https://github.com/mandolin/hia-godoc/issues"
+  },
+  "homepage": "https://github.com/mandolin/hia-godoc/tree/main/packages/godoc-runner#readme",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@hia-doc/go-doc-extractor": "0.1.0",
+    "@hia-doc/godoc-adapter": "0.1.0",
+    "@hia-doc/godoc-spec": "0.1.0"
+  }
+}

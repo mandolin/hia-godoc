@@ -1,0 +1,36 @@
+{
+  "name": "@hia-doc/godoc-adapter",
+  "version": "0.1.0",
+  "description": "Convert GoDoc extraction artifacts into HIA documents.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "hia",
+    "godoc",
+    "adapter",
+    "documentation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mandolin/hia-godoc.git",
+    "directory": "packages/godoc-adapter"
+  },
+  "bugs": {
+    "url": "https://github.com/mandolin/hia-godoc/issues"
+  },
+  "homepage": "https://github.com/mandolin/hia-godoc/tree/main/packages/godoc-adapter#readme",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@hia-doc/godoc-spec": "0.1.0"
+  }
+}

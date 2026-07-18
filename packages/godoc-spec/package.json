@@ -1,0 +1,33 @@
+{
+  "name": "@hia-doc/godoc-spec",
+  "version": "0.1.0",
+  "description": "Shared GoDoc extraction contract constants for HIA.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "hia",
+    "godoc",
+    "go",
+    "documentation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mandolin/hia-godoc.git",
+    "directory": "packages/godoc-spec"
+  },
+  "bugs": {
+    "url": "https://github.com/mandolin/hia-godoc/issues"
+  },
+  "homepage": "https://github.com/mandolin/hia-godoc/tree/main/packages/godoc-spec#readme",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "workspaceRoot": ".",
+  "outputDirectory": "dist/standalone",
+  "defaultLocale": "en",
+  "inputs": [
+    {
+      "kind": "go-package-root",
+      "packageDirectory": "examples/standalone",
+      "patterns": ["./profile"],
+      "artifactBasePath": "standalone-example",
+      "title": "Standalone GoDoc Example",
+      "hiaDocumentId": "standalone-godoc-example"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@hia-doc/godoc-producer",
+  "version": "0.1.0",
+  "description": "HIA producer descriptor for GoDoc documentation.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "hia",
+    "godoc",
+    "producer",
+    "documentation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mandolin/hia-godoc.git",
+    "directory": "packages/godoc-producer"
+  },
+  "bugs": {
+    "url": "https://github.com/mandolin/hia-godoc/issues"
+  },
+  "homepage": "https://github.com/mandolin/hia-godoc/tree/main/packages/godoc-producer#readme",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@hia-doc/godoc-runner": "0.1.0"
+  }
+}
