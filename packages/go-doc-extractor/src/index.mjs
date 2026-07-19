@@ -86,9 +86,8 @@ export function extractGoDoc(request) {
     args.push("--goarch", normalized.goarch);
   }
 
-  const result = spawnSync(helper.executablePath, args, {
-    cwd: normalized.packageDirectory,
-    encoding: "utf8"
+  const result = runGoDocHelper(helper.executablePath, args, {
+    cwd: normalized.packageDirectory
   });
 
   if (result.status !== 0) {
@@ -191,6 +190,47 @@ function runGo(args, options = {}) {
   return direct;
 }
 
+function runGoDocHelper(executablePath, args, options = {}) {
+  const direct = spawnCommand(executablePath, args, options);
+  if (direct.status === 0) {
+    return direct;
+  }
+
+  if (needsGoToolchain(direct) && commandExists("mise")) {
+    const miseArgs = ["x", `go@${DEFAULT_GO_VERSION}`, "--", executablePath, ...args];
+    const miseResult = spawnCommand("mise", miseArgs, options);
+    if (miseResult.status === 0) {
+      return miseResult;
+    }
+
+    if (shouldRetryWithFallbackProxy(miseResult)) {
+      return spawnCommand("mise", miseArgs, {
+        ...options,
+        env: {
+          ...process.env,
+          ...(options.env ?? {}),
+          GOPROXY: FALLBACK_GOPROXY
+        }
+      });
+    }
+
+    return miseResult;
+  }
+
+  if (shouldRetryWithFallbackProxy(direct)) {
+    return spawnCommand(executablePath, args, {
+      ...options,
+      env: {
+        ...process.env,
+        ...(options.env ?? {}),
+        GOPROXY: FALLBACK_GOPROXY
+      }
+    });
+  }
+
+  return direct;
+}
+
 function spawnCommand(command, args, options = {}) {
   return spawnSync(command, args, {
     cwd: options.cwd,
@@ -218,6 +258,13 @@ function isMissingCommand(result) {
 function shouldRetryWithFallbackProxy(result) {
   const output = `${result.stderr ?? ""}\n${result.stdout ?? ""}`;
   return output.includes("proxy.golang.org") || output.includes("golang.org/x/tools") || output.includes("golang.org/x/");
+}
+
+function needsGoToolchain(result) {
+  const output = `${result.error?.message ?? ""}\n${result.stderr ?? ""}\n${result.stdout ?? ""}`;
+  return output.includes("go command required")
+    || output.includes("executable file not found")
+    || output.includes("go: not found");
 }
 
 function helperExecutableName() {

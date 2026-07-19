@@ -28,6 +28,10 @@ test("extracts Go doc comments through the Go helper", async () => {
 
     const hia = godocExtractionToHiaDocument(artifact, { title: "Fixture GoDoc" });
     assert.equal(hia.profile.id, "godoc");
+    assert.ok(Array.isArray(hia.nodes[0].symbolIds));
+    assert.ok(!("children" in hia.nodes[0]));
+    assert.ok(hia.symbols.every((symbol) => symbol.name));
+    assert.ok(hia.symbols.every((symbol) => !("summary" in symbol) || symbol.summary));
     assert.ok(hia.symbols.some((symbol) => symbol.source?.definedIn?.language === "go"));
   } finally {
     await rm(tempRoot, { force: true, recursive: true });

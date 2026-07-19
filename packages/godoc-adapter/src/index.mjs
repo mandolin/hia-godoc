@@ -40,7 +40,7 @@ export function godocExtractionToHiaDocument(artifact, options = {}) {
         id: "root",
         kind: "document",
         title: options.title ?? "GoDoc Document",
-        children: symbols.map((symbol) => symbol.id)
+        symbolIds: symbols.map((symbol) => symbol.id)
       }
     ],
     symbols,
@@ -64,12 +64,13 @@ function validateExtractionArtifact(artifact) {
 
 function toHiaSymbol(symbol, defaultLocale) {
   const text = symbol.comment?.summary || symbol.comment?.text || "";
-  return {
+  const name = nonEmpty(symbol.name) ?? nonEmpty(symbol.qualifiedName) ?? symbol.id;
+  const title = nonEmpty(symbol.qualifiedName) ?? name;
+  const node = {
     id: symbol.id,
     kind: symbol.kind,
-    name: symbol.name,
-    title: symbol.qualifiedName ?? symbol.name,
-    summary: text,
+    name,
+    title,
     content: buildContent(symbol, defaultLocale),
     source: buildSource(symbol.source),
     metadata: {
@@ -82,6 +83,16 @@ function toHiaSymbol(symbol, defaultLocale) {
       ...(symbol.metadata ?? {})
     }
   };
+
+  if (text) {
+    node.summary = text;
+  }
+
+  return node;
+}
+
+function nonEmpty(value) {
+  return typeof value === "string" && value.length > 0 ? value : undefined;
 }
 
 function buildContent(symbol, defaultLocale) {
